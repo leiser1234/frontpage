@@ -519,8 +519,8 @@
 
     <div class="toolbar">
       <div class="filters" role="tablist" aria-label="Filter apps by category">
-        <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">All (7)</button>
-        <button class="filter-pill" type="button" data-filter="games" role="tab" aria-selected="false">Games (4)</button>
+        <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">All (8)</button>
+        <button class="filter-pill" type="button" data-filter="games" role="tab" aria-selected="false">Games (5)</button>
         <button class="filter-pill" type="button" data-filter="creative" role="tab" aria-selected="false">Creative (1)</button>
         <button class="filter-pill" type="button" data-filter="tools" role="tab" aria-selected="false">Tools &amp; Media (2)</button>
       </div>
@@ -804,47 +804,101 @@
         </div>
       </article>
 
-      <!-- 7. Matrix ADS-B Relay (Vercel) -->
-      <article class="card" data-category="tools" data-search="matrixrelayvercel matrix adsb ads-b relay vercel flights aircraft radar api"
-        style="--accent:#06b6d4; --accent-soft:rgba(6,182,212,0.22); --accent-border:rgba(6,182,212,0.52); --accent-shadow:rgba(8,145,178,0.45);">
+      <!-- 7. Matrix Display -->
+      <article class="card" data-category="tools" data-search="matrixdisplay matrix display dot matrix led max7219 256x64 raspberry pi simulator"
+        style="--accent:#f43f5e; --accent-soft:rgba(244,63,94,0.22); --accent-border:rgba(244,63,94,0.54); --accent-shadow:rgba(225,29,72,0.45);">
         <div class="card-top">
           <div class="app-icon" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none">
               <defs>
-                <linearGradient id="ico-adsb" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#0b1120"/>
-                  <stop offset="100%" stop-color="#0c4a6e"/>
+                <linearGradient id="ico-matrix" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#090d16"/>
+                  <stop offset="100%" stop-color="#1e1b2e"/>
                 </linearGradient>
               </defs>
-              <rect width="64" height="64" rx="16" fill="url(#ico-adsb)"/>
-              <!-- Radar rings -->
-              <circle cx="32" cy="32" r="21" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.8"/>
-              <circle cx="32" cy="32" r="13" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.6"/>
-              <path d="M32 32l15-15" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- Airplane silhouette -->
-              <path d="M32 20l2.8 8.2 9.2 3.3v3l-9.2-1.8v6.2l3 2.3v2.2l-5.8-1.5-5.8 1.5v-2.2l3-2.3v-6.2L20 34.5v-3l9.2-3.3L32 20Z" fill="#e0f2fe"/>
-              <!-- Matrix LED blips -->
-              <circle cx="46" cy="18" r="2.6" fill="#22d3ee"/>
-              <circle cx="17" cy="44" r="2" fill="#38bdf8" opacity="0.7"/>
+              <rect width="64" height="64" rx="16" fill="url(#ico-matrix)"/>
+              <!-- LED Bezel -->
+              <rect x="7" y="15" width="50" height="34" rx="5" fill="#05070c" stroke="#334155" stroke-width="1.8"/>
+              <!-- Unlit matrix dots (background grid) -->
+              <g fill="#27273a">
+                <circle cx="14" cy="22" r="2"/><circle cx="20" cy="22" r="2"/><circle cx="26" cy="22" r="2"/><circle cx="32" cy="22" r="2"/><circle cx="38" cy="22" r="2"/><circle cx="44" cy="22" r="2"/><circle cx="50" cy="22" r="2"/>
+                <circle cx="14" cy="28" r="2"/><circle cx="20" cy="28" r="2"/><circle cx="26" cy="28" r="2"/><circle cx="32" cy="28" r="2"/><circle cx="38" cy="28" r="2"/><circle cx="44" cy="28" r="2"/><circle cx="50" cy="28" r="2"/>
+                <circle cx="14" cy="34" r="2"/><circle cx="20" cy="34" r="2"/><circle cx="26" cy="34" r="2"/><circle cx="32" cy="34" r="2"/><circle cx="38" cy="34" r="2"/><circle cx="44" cy="34" r="2"/><circle cx="50" cy="34" r="2"/>
+                <circle cx="14" cy="40" r="2"/><circle cx="20" cy="40" r="2"/><circle cx="26" cy="40" r="2"/><circle cx="32" cy="40" r="2"/><circle cx="38" cy="40" r="2"/><circle cx="44" cy="40" r="2"/><circle cx="50" cy="40" r="2"/>
+              </g>
+              <!-- Glowing red LED dots forming an M + pulse -->
+              <g fill="#ff3b5c">
+                <circle cx="14" cy="22" r="2.2"/><circle cx="14" cy="28" r="2.2"/><circle cx="14" cy="34" r="2.2"/><circle cx="14" cy="40" r="2.2"/>
+                <circle cx="20" cy="28" r="2.2"/>
+                <circle cx="26" cy="34" r="2.2"/>
+                <circle cx="32" cy="28" r="2.2"/>
+                <circle cx="38" cy="22" r="2.2"/><circle cx="38" cy="28" r="2.2"/><circle cx="38" cy="34" r="2.2"/><circle cx="38" cy="40" r="2.2"/>
+              </g>
+              <!-- Glowing amber accent LEDs -->
+              <g fill="#fbbf24">
+                <circle cx="44" cy="40" r="2.2"/>
+                <circle cx="50" cy="34" r="2.2"/>
+                <circle cx="50" cy="28" r="2.2"/>
+                <circle cx="50" cy="40" r="2.2"/>
+              </g>
             </svg>
           </div>
           <div class="card-badges">
-            <span class="category-tag">API &amp; Relay</span>
-            <a class="repo-link" href="https://github.com/leiser1234/MatrixRelayVercel" target="_blank" rel="noopener noreferrer" title="View source on GitHub">
-              <span>Repo</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </a>
+            <span class="category-tag">LED Matrix · Pi</span>
           </div>
         </div>
         <div class="card-body">
           <h2 class="card-title">
-            <a class="card-link" href="https://verceladsbrelay.vercel.app" rel="noopener">Matrix ADS-B Relay</a>
+            <a class="card-link" href="https://github.com/leiser1234/MatrixDisplay" rel="noopener">Matrix Display</a>
           </h2>
-          <p class="card-desc">Live Vercel relay serving ADS-B aircraft tracking telemetry via <code style="font-size:0.85em">/api/adsb</code> for LED matrix displays.</p>
+          <p class="card-desc">256&times;64 MAX7219 dot-matrix display simulator and Raspberry Pi controller for modular LED grids.</p>
         </div>
         <div class="card-footer">
-          <span class="host-label">verceladsbrelay.vercel.app</span>
-          <span class="launch-cue">Open <span aria-hidden="true">&rarr;</span></span>
+          <span class="host-label">github.com/leiser1234/MatrixDisplay</span>
+          <span class="launch-cue">Open Repo <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </article>
+
+      <!-- 8. Maps -->
+      <article class="card" data-category="games" data-search="maps geography flag flags country countries geographical feature id quiz world atlas"
+        style="--accent:#14b8a6; --accent-soft:rgba(20,184,166,0.22); --accent-border:rgba(20,184,166,0.54); --accent-shadow:rgba(13,148,136,0.46);">
+        <div class="card-top">
+          <div class="app-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="ico-maps" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0369a1"/>
+                  <stop offset="100%" stop-color="#0f766e"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="url(#ico-maps)"/>
+              <!-- Globe -->
+              <circle cx="29" cy="35" r="18" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/>
+              <!-- Stylized continents -->
+              <path d="M19 25c3-2 7-2 9 1s-1 6-4 7-5 4-4 7c-4-2-7-6-7-11 0-2 3-3 6-4Z" fill="#34d399"/>
+              <path d="M33 23c4 0 8 3 10 7-3 2-6 2-8 5-2 3-1 7-4 9-3-2-3-7-1-10s1-6 0-8c1-2 2-3 3-3Z" fill="#6ee7b7"/>
+              <!-- Latitude / longitude arcs -->
+              <ellipse cx="29" cy="35" rx="9" ry="18" stroke="#e0f2fe" stroke-opacity="0.35" stroke-width="1.4"/>
+              <path d="M11.5 35h35" stroke="#e0f2fe" stroke-opacity="0.35" stroke-width="1.4"/>
+              <!-- Flag / Location Pin -->
+              <path d="M46 11v21" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M46 12l12 4.5L46 21V12Z" fill="#fbbf24"/>
+              <circle cx="46" cy="33" r="3" fill="#f43f5e" stroke="#ffffff" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div class="card-badges">
+            <span class="category-tag">Geography Game</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">
+            <a class="card-link" href="https://github.com/leiser1234/maps" rel="noopener">Maps</a>
+          </h2>
+          <p class="card-desc">Geography identification game testing flags, country names, and world geographical features.</p>
+        </div>
+        <div class="card-footer">
+          <span class="host-label">github.com/leiser1234/maps</span>
+          <span class="launch-cue">Open Repo <span aria-hidden="true">&rarr;</span></span>
         </div>
       </article>
 

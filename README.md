@@ -8,7 +8,8 @@ Starting page with clickable cards and custom icons for apps and games by **leis
 - **Far Haul** — https://leiser1234.github.io/farhaul/
 - **SnowWorld** — https://leiser1234.github.io/SnowWorld/
 - **Magnet Fisher** — https://leiser1234.github.io/MagnetFisher/
-- **Matrix ADS-B Relay** — https://verceladsbrelay.vercel.app
+- **Matrix Display** — https://github.com/leiser1234/MatrixDisplay
+- **Maps** — https://github.com/leiser1234/maps
 
 ## Upload to GitHub
 
