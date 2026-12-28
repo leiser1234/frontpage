@@ -469,6 +469,11 @@
       text-decoration: underline;
     }
 
+    html[data-kids="1"] .kids-hide,
+    html[data-kids="1"] .repo-link {
+      display: none !important;
+    }
+
     @media (max-width: 600px) {
       .container {
         padding: 24px 0 48px;
@@ -501,7 +506,14 @@
       </div>
 
       <div class="header-actions">
-        <a class="icon-btn" href="https://github.com/leiser1234" target="_blank" rel="noopener noreferrer">
+        <a class="icon-btn kids-hide" href="https://github.com/leiser1234/KidsGamesBrowser/releases/latest" target="_blank" rel="noopener noreferrer" title="Download Kid-Safe Windows Game Browser">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Kids Browser</span>
+        </a>
+        <a class="icon-btn kids-hide" href="https://github.com/leiser1234" target="_blank" rel="noopener noreferrer">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/>
           </svg>
@@ -538,7 +550,7 @@
     <main id="appGrid" class="grid">
 
       <!-- 1. AndroidMp3 -->
-      <article class="card" data-category="tools" data-search="androidmp3 music player sorter android windows mp3 audio sync"
+      <article class="card" data-category="tools" data-kids="false" data-search="androidmp3 music player sorter android windows mp3 audio sync"
         style="--accent:#10b981; --accent-soft:rgba(16,185,129,0.22); --accent-border:rgba(16,185,129,0.52); --accent-shadow:rgba(16,185,129,0.45);">
         <div class="card-top">
           <div class="app-icon" aria-hidden="true">
@@ -805,7 +817,7 @@
       </article>
 
       <!-- 7. Matrix Display -->
-      <article class="card" data-category="tools" data-search="matrixdisplay matrix display dot matrix led max7219 256x64 raspberry pi simulator"
+      <article class="card" data-category="tools" data-kids="false" data-search="matrixdisplay matrix display dot matrix led max7219 256x64 raspberry pi simulator"
         style="--accent:#f43f5e; --accent-soft:rgba(244,63,94,0.22); --accent-border:rgba(244,63,94,0.54); --accent-shadow:rgba(225,29,72,0.45);">
         <div class="card-top">
           <div class="app-icon" aria-hidden="true">
@@ -1018,7 +1030,7 @@
 
     <footer>
       <span>Hosted for <strong>leiser1234</strong></span>
-      <a href="https://github.com/leiser1234?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repositories on GitHub &rarr;</a>
+      <a class="kids-hide" href="https://github.com/leiser1234?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repositories on GitHub &rarr;</a>
     </footer>
   </div>
 
@@ -1032,8 +1044,49 @@
       const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
       const cards = Array.from(document.querySelectorAll(".card"));
       const emptyState = document.getElementById("emptyState");
+      const kidsMode = new URLSearchParams(window.location.search).get("kids") === "1";
 
       let activeFilter = "all";
+
+      function isCardAllowedInKidsMode(card) {
+        if (!kidsMode) return true;
+        if (card.getAttribute("data-kids") === "false") return false;
+        const link = card.querySelector(".card-link");
+        if (!link) return false;
+        try {
+          const u = new URL(link.href);
+          return u.protocol === "https:" && u.hostname === "leiser1234.github.io";
+        } catch (err) {
+          return false;
+        }
+      }
+
+      if (kidsMode) {
+        root.setAttribute("data-kids", "1");
+        document.title = "Kids Games";
+        const heading = document.querySelector(".brand h1");
+        const subtitle = document.querySelector(".brand p");
+        if (heading) heading.textContent = "Kids Games";
+        if (subtitle) subtitle.textContent = "Pick a game or drawing activity to play";
+
+        const allowedCards = cards.filter(isCardAllowedInKidsMode);
+        const counts = { all: allowedCards.length, games: 0, creative: 0, tools: 0 };
+        allowedCards.forEach(function (card) {
+          const cat = card.getAttribute("data-category");
+          if (cat && Object.prototype.hasOwnProperty.call(counts, cat)) counts[cat]++;
+        });
+
+        filterPills.forEach(function (pill) {
+          const key = pill.getAttribute("data-filter");
+          const count = counts[key] || 0;
+          if (key !== "all" && count === 0) {
+            pill.hidden = true;
+          } else {
+            const label = pill.textContent.replace(/\s*\(\d+\)\s*$/, "");
+            pill.textContent = label + " (" + count + ")";
+          }
+        });
+      }
 
       function applyTheme(theme) {
         if (theme === "light") {
@@ -1065,6 +1118,10 @@
         let shown = 0;
 
         cards.forEach(function (card) {
+          if (!isCardAllowedInKidsMode(card)) {
+            card.hidden = true;
+            return;
+          }
           const cat = card.getAttribute("data-category");
           const haystack = (card.getAttribute("data-search") + " " + card.textContent).toLowerCase();
           const matchesFilter = activeFilter === "all" || cat === activeFilter;
@@ -1101,6 +1158,8 @@
           searchInput.blur();
         }
       });
+
+      updateVisibleCards();
     })();
   </script>
 </body>

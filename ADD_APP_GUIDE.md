@@ -78,6 +78,7 @@ Paste this before `</main>` inside `<main id="appGrid" class="grid">`:
 - **Unique SVG IDs:** Never reuse an existing `<linearGradient>` ID. Currently used IDs:
   `ico-mp3`, `ico-battles`, `ico-draw`, `ico-farhaul`, `ico-snow`, `ico-magnet`, `ico-matrix`, `ico-maps`, `ico-wwii`, `ico-traintrack`.
 - **Self-contained:** Use inline SVG only (no external image URLs or CDN libraries). Keep the page zero-build so GitHub Pages serves `index.html` directly.
+- **Kids Mode (`?kids=1`):** Browser games hosted on `https://leiser1234.github.io/...` automatically appear in the Kids Games Browser (`?kids=1`). For non-game downloads or repo-only tools, add `data-kids="false"` to the `<article class="card">` element so they stay hidden in Kids Mode.
 - **Action cue text (`launch-cue`):** Use `Play` for games, `Draw` / `Create` for creative apps, `Launch` / `Open` for tools, and `Open Repo` if linking to a GitHub repo.
 
 ## Quick Prompt for Another AI Model
